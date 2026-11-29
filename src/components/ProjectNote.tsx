@@ -15,7 +15,7 @@ const notes = [
   },
   {
     title: "Not a final product.",
-    body: "Built across Assignments 1 and 2, not a finished store.",
+    body: "Built across Assignments 1, 2 and 3, not a finished store. Reviews come from our test team and visitors.",
   },
   {
     title: "Not fitness or medical advice.",
@@ -26,13 +26,13 @@ const notes = [
 const facts = [
   {
     k: "In scope",
-    v: "A1: home, products, journal, about, privacy. A2: shopping cart, Stripe test checkout, SEO, content marketing posts, social media",
+    v: "A1: home, products, journal, about, privacy. A2: cart, Stripe test checkout, SEO, content marketing, social. A3: chat + contact, reviews, recommendations, analytics, security, sustainability",
   },
-  { k: "Team", v: "Ronnie Abed, Harsh Shekhar · Amaan Ali (consulting)" },
-  { k: "Built with", v: "Next.js, TypeScript, Tailwind CSS, Stripe (test mode) · hosted on Vercel" },
+  { k: "Team", v: "Ronnie Abed, Harsh Koli · Amaan Ali (consulting)" },
+  { k: "Built with", v: "Next.js, TypeScript, Tailwind CSS, Stripe (test mode), Upstash Redis, Vercel + Google Analytics · hosted on Vercel" },
 ];
 
-/** Yellow "CP340-B · Assignment 2" side tab that slides out a project note. */
+/** Yellow "CP340-B · Assignment 3" side tab that slides out a project note. */
 export default function ProjectNote() {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLElement>(null);
@@ -94,7 +94,7 @@ export default function ProjectNote() {
           open ? "right-[min(27.5rem,92vw)]" : "right-0"
         }`}
       >
-        CP340-B<span className="hidden sm:inline"> · Assignment 2</span>
+        CP340-B<span className="hidden sm:inline"> · Assignment 3</span>
       </button>
 
       <div
@@ -142,7 +142,7 @@ export default function ProjectNote() {
             </h2>,
             <p key="p" className="font-serif text-2xl italic leading-[1.15]">
               Rep Theory is a concept store built for CP340-B (E-commerce) at
-              Wilfrid Laurier University, Assignments 1 and 2.
+              Wilfrid Laurier University, Assignments 1–3.
             </p>,
             <ul key="u" className="border-t border-ink">
               {notes.map((n) => (

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Reviews from "@/components/Reviews";
+import Recommended, { TrackView } from "@/components/Recommended";
 import { notFound } from "next/navigation";
 import GearCustomizer from "@/components/GearCustomizer";
 import JsonLd from "@/components/JsonLd";
@@ -111,7 +113,10 @@ export default async function GearPage({ params }: Props) {
         )}
       </section>
 
+      <TrackView slug={p.slug} />
+      <Reviews slug={p.slug} productName={p.name} />
       <PairsWellWith slugs={p.related} />
+      <Recommended current={p.slug} />
     </>
   );
 }

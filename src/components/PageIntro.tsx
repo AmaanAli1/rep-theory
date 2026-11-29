@@ -6,6 +6,7 @@ export default function PageIntro({
   tag,
   quote,
   sub,
+  compact = false,
 }: {
   metaLeft: string;
   metaRight: string;
@@ -13,6 +14,8 @@ export default function PageIntro({
   tag: string;
   quote: string;
   sub: string;
+  /** Smaller title for long single words (e.g. "Commitments") so it never overflows */
+  compact?: boolean;
 }) {
   return (
     <section className="flex flex-col gap-5 px-4 pb-8 pt-10 sm:px-8 md:pt-16 lg:px-12">
@@ -20,8 +23,12 @@ export default function PageIntro({
         <span>{metaLeft}</span>
         <span>{metaRight}</span>
       </div>
-      <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
-        <h1 className="font-display text-[clamp(3rem,13.5vw,11rem)] font-black uppercase leading-[0.8] tracking-tight">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <h1
+          className={`font-display font-black uppercase leading-[0.8] tracking-tight ${
+            compact ? "text-[clamp(2.25rem,9vw,8rem)]" : "text-[clamp(3rem,13.5vw,11rem)]"
+          }`}
+        >
           {title}
         </h1>
         <div className="mb-2.5 flex max-w-md flex-col gap-3 border-t-2 border-ink pt-3.5 lg:justify-self-end">

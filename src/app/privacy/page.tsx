@@ -26,13 +26,13 @@ const tocItems = [...sections, { id: "cookie-settings", title: "Cookie settings"
 const short = [
   { t: "No accounts", d: "Browse everything without signing up." },
   { t: "No card data", d: "We never see or store card numbers." },
-  { t: "Optional = off", d: "Analytics and marketing cookies wait for your yes." },
+  { t: "Optional = off", d: "Google Analytics and marketing cookies wait for your yes." },
   { t: "Your call", d: "Ask to see, fix or delete your data anytime." },
 ];
 
 const cookieTable = [
   { type: "Essential", does: "Remembers your cookie choice and what's in your cart (stored in your browser, not on our servers).", def: "Always on" },
-  { type: "Analytics", does: "Counts page views anonymously so we know what's useful.", def: "Off" },
+  { type: "Analytics", does: "Google Analytics cookies (_ga): which pages are visited, where visitors came from, and shop events like add to cart and purchase. Loads only after you say yes.", def: "Off" },
   { type: "Marketing", does: "Would measure ads on social media. Not used yet.", def: "Off" },
 ];
 
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageIntro
-        metaLeft="Privacy · Last updated Oct 30, 2026"
+        metaLeft="Privacy · Last updated Nov 29, 2026"
         metaRight="PIPEDA · Canada"
         title="Privacy"
         tag="The short version"
@@ -107,8 +107,11 @@ export default function PrivacyPage() {
           <Bullets
             items={[
               <><B>Your cookie choice.</B> Saved in your browser so we don&apos;t ask again.</>,
-              <><B>What you send us.</B> Your email and message, if you contact us.</>,
-              <><B>With your OK only:</B> anonymous page-view counts (which pages are visited, not who visited them).</>,
+              <><B>What you send us.</B> Your name, email and message if you contact us or use the chat. Kept for 90 days so we can reply, then deleted.</>,
+              <><B>Reviews you post.</B> Your first name or initials, rating and review, shown publicly on the product page. No email needed.</>,
+              <><B>Recently viewed products.</B> Saved in your browser only, to power &quot;Recommended for you&quot;. You can clear it from that section anytime.</>,
+              <><B>Cookieless visit counts:</B> Vercel Web Analytics counts page views without cookies and without identifying you.</>,
+              <><B>With your OK only:</B> Google Analytics (pages visited, how you arrived, and shop events like add to cart). IP addresses are anonymized and advertising features are off.</>,
               <><B>Your cart.</B> Saved in your browser only, so it&apos;s still there when you come back.</>,
               <><B>When you check out:</B> Stripe collects your name, email, card and (for gear) shipping address. We receive your name, email, city and order details to confirm the order, never your card number.</>,
             ]}
@@ -152,7 +155,8 @@ export default function PrivacyPage() {
             items={[
               "To run the site and remember your settings.",
               "To answer your messages.",
-              "To see which pages help people, using anonymous counts, if you allow it.",
+              "To see which pages help people and where the shop loses visitors, using analytics (Google Analytics only if you allow it).",
+              "To suggest products based on what you've viewed, using history kept in your browser.",
               "To process and ship your order, and to run your coaching subscription.",
             ]}
           />
@@ -165,8 +169,9 @@ export default function PrivacyPage() {
           <p>
             Only the services that keep the site running: our hosting provider
             (Vercel) serves the pages, and Stripe, a certified payment
-            processor, handles checkout and subscriptions. They only get what
-            they need for that job. Share buttons are plain links, so X,
+            processor, handles checkout and subscriptions. Upstash stores
+            reviews and contact messages. Google Analytics runs only if you
+            accept analytics cookies. They only get what they need for that job. Share buttons are plain links, so X,
             Facebook and LinkedIn learn nothing until you choose to share.
             We&apos;ll list any new service here before we use it.
           </p>
@@ -195,6 +200,7 @@ export default function PrivacyPage() {
               "Prices are re-checked on our server at checkout, so a cart edited in the browser can't change what you pay.",
               "We never see or store card numbers. Payment details go straight to Stripe, a PCI-compliant processor. This site runs Stripe in test mode, so no real payments are taken.",
               "Only the team can access messages you send us.",
+              "Reviews, messages and checkout are rate-limited and screened for bots, so the forms can't be flooded or abused.",
             ]}
           />
 

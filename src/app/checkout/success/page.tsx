@@ -146,7 +146,20 @@ export default async function SuccessPage({ searchParams }: Props) {
 
   return (
     <section className="grid items-start gap-[clamp(1.5rem,4vw,3.5rem)] px-4 pb-24 pt-[clamp(2rem,5vw,4rem)] sm:px-8 lg:grid-cols-2 lg:px-12">
-      <ClearCart />
+      <ClearCart
+        purchase={{
+          transactionId: order.order,
+          value: order.total / 100,
+          tax: order.tax / 100,
+          shipping: order.shipping / 100,
+          items: order.products.map((l) => ({
+            item_id: l.id,
+            item_name: l.name,
+            price: l.total / 100 / (l.qty || 1),
+            quantity: l.qty,
+          })),
+        }}
+      />
       <div className="flex flex-col gap-4.5">
         <span className="self-start bg-accent px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em]">
           ✓ Payment received · Test mode

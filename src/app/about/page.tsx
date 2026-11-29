@@ -26,6 +26,10 @@ const timeline = [
   {
     when: "Oct 2026",
     what: "Assignment 2: cart, Stripe checkout, coaching subscriptions and the journal.",
+  },
+  {
+    when: "Nov 2026",
+    what: "Assignment 3: live chat, reviews, recommendations, analytics and our sustainability commitments.",
     now: true,
   },
   { when: "Next", what: "The free program assessment.", future: true },
@@ -49,7 +53,7 @@ const beliefs = [
 const team: { name: string; initials: string; role: string; consulting?: boolean }[] = [
   { name: "Amaan Ali", initials: "A.A.", role: "Former member · Consulting developer", consulting: true },
   { name: "Ronnie Abed", initials: "R.A.", role: "Developer · Back end" },
-  { name: "Harsh Shekhar", initials: "H.S.", role: "Developer · Full stack" },
+  { name: "Harsh Koli", initials: "H.K.", role: "Developer · Full stack" },
 ];
 
 const promises = [

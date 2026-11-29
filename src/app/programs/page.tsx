@@ -132,7 +132,7 @@ export default function ProgramsPage() {
                     <span className="font-mono text-[11px] uppercase tracking-[0.12em]">
                       {p.spec}
                     </span>
-                    <h2 className="font-display text-[min(3.25rem,12.5cqi)] font-black uppercase leading-[0.9]">
+                    <h2 className="font-display text-[min(3.25rem,11cqi)] font-black uppercase leading-[0.9]">
                       {p.name}
                     </h2>
                     <p className="font-serif text-[1.375rem] italic leading-[1.2]">
@@ -168,7 +168,7 @@ export default function ProgramsPage() {
               </span>
               <h2
                 id="coaching-title"
-                className="font-display text-[clamp(4rem,8vw,7.5rem)] font-black uppercase leading-[0.82]"
+                className="font-display text-[clamp(3rem,14vw,4rem)] sm:text-[clamp(4rem,8vw,7.5rem)] font-black uppercase leading-[0.82]"
               >
                 {coaching.name}
               </h2>
