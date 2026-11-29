@@ -7,6 +7,8 @@
 [![Live site](https://img.shields.io/badge/live-rep--theory.vercel.app-ff5a1f?style=for-the-badge&logo=vercel&logoColor=white)](https://rep-theory.vercel.app)
 [![Project report](https://img.shields.io/badge/project_report-PDF-0e0e0e?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](docs/Rep-Theory-A2-Report-Portfolio.pdf)
 [![Security headers](https://img.shields.io/badge/security_headers-A-0e0e0e?style=for-the-badge)](https://securityheaders.com/?q=https%3A%2F%2Frep-theory.vercel.app)
+[![CI](https://img.shields.io/github/actions/workflow/status/AmaanAli1/rep-theory/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/AmaanAli1/rep-theory/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-108_passing-2ea44f?style=for-the-badge&logo=vitest&logoColor=white)](#-testing)
 
 ![Next.js](https://img.shields.io/badge/Next.js_16-0e0e0e?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-0e0e0e?style=flat-square&logo=react&logoColor=61DAFB)
@@ -14,6 +16,9 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-0e0e0e?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
 ![Stripe](https://img.shields.io/badge/Stripe_(test_mode)-0e0e0e?style=flat-square&logo=stripe&logoColor=635BFF)
 ![Vercel](https://img.shields.io/badge/Vercel-0e0e0e?style=flat-square&logo=vercel&logoColor=white)
+![Upstash Redis](https://img.shields.io/badge/Upstash_Redis-0e0e0e?style=flat-square&logo=redis&logoColor=FF4438)
+![Vitest](https://img.shields.io/badge/Vitest-0e0e0e?style=flat-square&logo=vitest&logoColor=6E9F18)
+![Playwright](https://img.shields.io/badge/Playwright-0e0e0e?style=flat-square&logo=playwright&logoColor=2EAD33)
 
 **CP340-B · E-commerce · Wilfrid Laurier University · Fall 2026**
 
@@ -71,6 +76,20 @@ All three of us are BSc Computer Science students at Wilfrid Laurier University.
 | Content marketing: 3 original blog posts | [`/blog`](https://rep-theory.vercel.app/blog) (3 × ~560 words + intro post) | ✅ |
 | Social media: icons/feed | Footer icons · "Follow the build" section on [`/`](https://rep-theory.vercel.app/) and [`/blog`](https://rep-theory.vercel.app/blog) | ✅ |
 | Plans, strategy, evidence + report | Group report (PDF) | 📝 |
+
+---
+
+## ✅ Assignment 3 checklist
+
+| Requirement | Where it lives | Status |
+|---|---|:-:|
+| Live chat / contact form with instant auto-reply | **Ask us** button on every page · [`/contact`](https://rep-theory.vercel.app/contact) | ✅ |
+| Customer reviews, visible and functional | Reviews section on every product and program page | ✅ |
+| Recommended / popular items | "Recommended for you" on [`/`](https://rep-theory.vercel.app/), product pages and the cart | ✅ |
+| Analytics | Vercel Web Analytics + Google Analytics 4 (after cookie consent) | ✅ |
+| Security (2+ measures) | SSL/HSTS, Vercel Firewall, rate limits, CSRF checks, honeypots, 2FA on admin accounts | ✅ |
+| Sustainability section + eco vendors | [`/sustainability`](https://rep-theory.vercel.app/sustainability) | ✅ |
+| Trends analysis, analytics results + report | Group report (PDF) | 📝 |
 
 ---
 
@@ -312,7 +331,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser. The page 
 ```bash
 STRIPE_SECRET_KEY=sk_test_...        # Stripe Dashboard → Developers → API keys (test mode)
 # NEXT_PUBLIC_SITE_URL=http://localhost:3000   # optional; defaults to the live URL
+KV_REST_API_URL=...                  # reviews + contact messages (Vercel → Storage → Upstash Redis)
+KV_REST_API_TOKEN=...
+NEXT_PUBLIC_GA_ID=G-...              # optional; Google Analytics loads only after cookie consent
 ```
+
+See [`.env.example`](.env.example). Without Redis the site still runs; reviews and messages just say they're offline.
 
 On Vercel, add the same `STRIPE_SECRET_KEY` under **Settings → Environment Variables** for Production and Preview. The app refuses to start checkout with anything other than an `sk_test_` key.
 
@@ -331,8 +355,30 @@ Any future expiry, any CVC, any postal code.
 | `npm run build` | Production build (also type-checks) |
 | `npm run start` | Serve the production build locally |
 | `npm run lint` | Run ESLint |
+| `npm run typecheck` | Generate route types and run TypeScript |
+| `npm test` | Unit + API tests (Vitest) |
+| `npm run test:e2e` | Build, start and run the Playwright browser tests |
+| `npm run test:all` | Everything CI runs: lint → types → unit → e2e |
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and self-host its Google Fonts.
+
+---
+
+## 🧪 Testing
+
+**108 automated tests**, run on every push and pull request by [GitHub Actions](https://github.com/AmaanAli1/rep-theory/actions/workflows/ci.yml): lint → type check → unit → end-to-end.
+
+| Suite | Count | What it checks |
+|---|---|---|
+| Unit + API ([Vitest](https://vitest.dev)) | 69 tests · 6 files | Pricing, tax and free shipping; server-side cart validation (tampered prices, fake options); input cleaning and link spam; rate limiting; the reviews and contact endpoints against an in-memory Redis (CSRF 403, validation 422, rate limit 429, offline 503); recommendations; chat answer routing |
+| End-to-end ([Playwright](https://playwright.dev)) | 39 runs · 28 scenarios | Every page loads with no errors or sideways scroll (desktop + mobile); cart totals; recommendations; chat, reviews and contact flows; security headers; cookie consent gates Google Analytics; cross-site posts rejected |
+
+The e2e suite runs against a production build and mocks the reviews/contact APIs in the browser, so it needs no Stripe or Redis keys.
+
+```bash
+npx playwright install chromium   # first time only
+npm run test:all
+```
 
 ---
 
@@ -340,12 +386,13 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 - [x] **Assignment 1:** home, product pages, blog + intro post, about, privacy settings
 - [x] **Assignment 2:** cart + mini cart, Stripe checkout with subscriptions, order confirmation, 3 blog posts, social section, SEO
-- [ ] **Assignment 3** (group): analytics with cookie consent, live social accounts, customer engagement, free program assessment
+- [x] **Assignment 3** (group): live chat + auto-reply, reviews, recommendations, analytics with cookie consent, security hardening, sustainability commitments
+- [ ] Live social accounts linked from the site
 
 ### 🌱 To be continued: my own learning and development
 
-- [ ] **Automated testing:** Playwright end-to-end tests for the cart, checkout and journal, running in GitHub Actions on every push
-- [ ] **Unit tests** for pricing, tax and shipping logic
+- [x] **Automated testing:** Playwright end-to-end tests running in GitHub Actions on every push
+- [x] **Unit tests** for pricing, tax and shipping logic (plus API routes, recommendations and chat)
 - [ ] **Accounts + Stripe customer portal** so coaching subscribers can manage their plan
 - [ ] **Performance and accessibility:** push the Lighthouse scores to 100 across the board
 

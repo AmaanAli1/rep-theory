@@ -4,6 +4,7 @@ import CategoryAccordion from "@/components/CategoryAccordion";
 import Reveal from "@/components/Reveal";
 import ProgramPicker from "@/components/ProgramPicker";
 import SocialBand from "@/components/SocialBand";
+import Recommended from "@/components/Recommended";
 
 // Sections of the intro post, linked from the journal teaser
 const postSections = [
@@ -87,6 +88,9 @@ export default function Home() {
           <ProgramPicker />
         </Reveal>
       </section>
+
+      {/* Personalised: adapts to what this visitor has viewed */}
+      <Recommended />
 
       {/* 04 · From the journal: only the button and the contents rows are links */}
       <section

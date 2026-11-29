@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/PageIntro";
 import CartView from "@/components/CartView";
+import Recommended from "@/components/Recommended";
 
 export const metadata: Metadata = {
   title: "Cart",
@@ -20,6 +21,7 @@ export default function CartPage() {
         sub="Saved in this browser ↓"
       />
       <CartView />
+      <Recommended className="px-4 pb-24 pt-4 sm:px-8 lg:px-12" />
     </>
   );
 }

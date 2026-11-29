@@ -8,6 +8,7 @@ import {
   type CartLine,
 } from "@/lib/pricing";
 import { SITE_URL } from "@/lib/site";
+import { clientIp, rateLimit, sameOrigin } from "@/lib/store";
 
 export const runtime = "nodejs";
 
@@ -22,6 +23,17 @@ function orderNumber() {
 }
 
 export async function POST(req: Request) {
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  // 10 checkout attempts per visitor per minute stops card-testing scripts
+  const limit = await rateLimit("checkout", clientIp(req), 10, 60);
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: "Too many checkout attempts. Please wait a minute and try again." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
+    );
+  }
   let body: unknown;
   try {
     body = await req.json();

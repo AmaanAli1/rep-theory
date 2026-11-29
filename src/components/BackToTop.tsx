@@ -49,7 +49,7 @@ export default function BackToTop() {
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`fixed bottom-6 right-6 z-40 flex size-13 items-center justify-center border-2 border-chalk bg-ink font-mono text-xl text-chalk transition duration-300 hover:-translate-y-[3px] hover:border-ink hover:bg-accent hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent motion-reduce:transition-none ${
+      className={`fixed bottom-[5.25rem] right-6 z-40 flex size-13 items-center justify-center border-2 border-chalk bg-ink font-mono text-xl text-chalk transition duration-300 hover:-translate-y-[3px] hover:border-ink hover:bg-accent hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent motion-reduce:transition-none ${
         visible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

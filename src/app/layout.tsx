@@ -13,6 +13,9 @@ import { SITE_NAME, SITE_URL, SOCIAL } from "@/lib/site";
 import ScrollReset from "@/components/ScrollReset";
 import CookieBanner from "@/components/CookieBanner";
 import ProjectNote from "@/components/ProjectNote";
+import ChatWidget from "@/components/ChatWidget";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const bigShoulders = Big_Shoulders({
@@ -99,7 +102,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BackToTop />
         <ProjectNote />
         <CookieBanner />
+        <ChatWidget />
         <SiteFooter />
+        <GoogleAnalytics />
+        <Analytics />
       </body>
     </html>
   );

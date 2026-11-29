@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/blog", 0.7, "weekly"),
     ...allPosts.map((p) => ({ ...page(`/blog/${p.slug}`, 0.6), lastModified: new Date(p.date) })),
     page("/about", 0.5, "yearly"),
+    page("/sustainability", 0.5, "monthly"),
+    page("/contact", 0.4, "yearly"),
     page("/privacy", 0.3, "yearly"),
   ];
 }

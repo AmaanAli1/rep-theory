@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { removeLine, restoreLine, type useCart } from "@/lib/cart";
-import type { CartLine } from "@/lib/pricing";
+import { priceCart, type CartLine } from "@/lib/pricing";
+import { track } from "@/lib/track";
 
 const LEAVE_MS = 1150; // stamp (0.45s) + slide out (0.65s)
 
@@ -52,6 +53,13 @@ export function useCheckout(cart: ReturnType<typeof useCart>) {
   const checkout = async () => {
     setCheckingOut(true);
     setError(null);
+    const totals = priceCart(cart);
+    track("begin_checkout", {
+      currency: "CAD",
+      value: totals.totalCents / 100,
+      items: totals.lines.map((l) => ({ item_id: l.product.slug, item_name: l.product.name, quantity: l.qty })),
+      item_count: totals.count,
+    });
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",

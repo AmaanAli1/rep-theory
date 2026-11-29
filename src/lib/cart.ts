@@ -9,6 +9,7 @@ import {
   type CartLine,
 } from "@/lib/pricing";
 import { getProduct } from "@/data/catalog";
+import { track } from "@/lib/track";
 
 /**
  * Shopping cart stored in this browser (localStorage), so it survives page
@@ -115,6 +116,14 @@ export function addToCart(item: Omit<CartLine, "key" | "qty">, qty: number) {
   }
   write(lines);
   const line = lines.find((l) => l.key === key)!;
+  if (addedQty > 0) {
+    track("add_to_cart", {
+      currency: "CAD",
+      value: found.product.price * addedQty,
+      items: [{ item_id: found.product.slug, item_name: found.product.name, price: found.product.price, quantity: addedQty }],
+      item_id: found.product.slug,
+    });
+  }
   window.dispatchEvent(
     new CustomEvent<AddedEvent>(ADDED, { detail: { line, addedQty } }),
   );

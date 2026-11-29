@@ -56,7 +56,7 @@ export function Breadcrumb({
 }
 
 /** Programs have no drawing, so they get a small black card instead */
-function ProgramMiniCard({ product }: { product: Product }) {
+export function ProgramMiniCard({ product }: { product: Product }) {
   return (
     <Link
       href={productHref(product)}

@@ -18,7 +18,17 @@ export default function SiteFooter() {
         </Link>
 
         <div className="flex flex-col items-center gap-4.5 sm:flex-row sm:gap-6">
-          <ul className="flex items-center gap-6">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <li>
+              <Link href="/sustainability" className="transition-colors duration-300 hover:text-accent">
+                Sustainability
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="transition-colors duration-300 hover:text-accent">
+                Contact
+              </Link>
+            </li>
             <li>
               <Link href="/privacy" className="transition-colors duration-300 hover:text-accent">
                 Privacy

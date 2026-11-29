@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Reviews from "@/components/Reviews";
+import Recommended, { TrackView } from "@/components/Recommended";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProgramSheet from "@/components/ProgramSheet";
@@ -257,7 +259,10 @@ export default async function ProgramPage({ params }: Props) {
         </p>
       </section>
 
+      <TrackView slug={p.slug} />
+      <Reviews slug={p.slug} productName={p.name} />
       <PairsWellWith slugs={p.related} />
+      <Recommended current={p.slug} />
     </>
   );
 }
