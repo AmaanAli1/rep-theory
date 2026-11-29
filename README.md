@@ -5,7 +5,8 @@
 ### Gear and training programs built for the last rep.
 
 [![Live site](https://img.shields.io/badge/live-rep--theory.vercel.app-ff5a1f?style=for-the-badge&logo=vercel&logoColor=white)](https://rep-theory.vercel.app)
-[![Project report](https://img.shields.io/badge/project_report-PDF-0e0e0e?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](docs/Rep-Theory-A2-Report-Portfolio.pdf)
+[![A2 report](https://img.shields.io/badge/A2_report-PDF-0e0e0e?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](docs/Rep-Theory-A2-Report-Portfolio.pdf)
+[![A3 report](https://img.shields.io/badge/A3_report-PDF-0e0e0e?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](docs/Rep-Theory-A3-Report-Portfolio.pdf)
 [![Security headers](https://img.shields.io/badge/security_headers-A-0e0e0e?style=for-the-badge)](https://securityheaders.com/?q=https%3A%2F%2Frep-theory.vercel.app)
 [![CI](https://img.shields.io/github/actions/workflow/status/AmaanAli1/rep-theory/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/AmaanAli1/rep-theory/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-108_passing-2ea44f?style=for-the-badge&logo=vitest&logoColor=white)](#-testing)
@@ -89,7 +90,7 @@ All three of us are BSc Computer Science students at Wilfrid Laurier University.
 | Analytics | Vercel Web Analytics + Google Analytics 4 (after cookie consent) | ✅ |
 | Security (2+ measures) | SSL/HSTS, Vercel Firewall, rate limits, CSRF checks, honeypots, 2FA on admin accounts | ✅ |
 | Sustainability section + eco vendors | [`/sustainability`](https://rep-theory.vercel.app/sustainability) | ✅ |
-| Trends analysis, analytics results + report | Group report (PDF) | 📝 |
+| Trends analysis, analytics results + report | [Project report (PDF)](docs/Rep-Theory-A3-Report-Portfolio.pdf) | ✅ |
 
 ---
 
